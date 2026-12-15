@@ -10,6 +10,9 @@ import os
 
 LINE = "Sorry I'm late \u2014 my GPS rerouted me through a parade and now I'm legally part of a marching band."
 
+# The gate requires 1-200 characters of UTF-8 text, not only white space.
+assert 1 <= len(LINE) <= 200 and LINE.strip(), "entry line outside the 1-200 char gate"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
